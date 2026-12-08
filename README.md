@@ -1,4 +1,8 @@
-# Neon Banana / Nano Banana 3 API — Python, Node.js & cURL Client + Examples (by BeatAPI)
+<p align="center">
+  <img src="assets/banner.svg" alt="Neon Banana / Nano Banana 3 API Starter Kit by BeatAPI" width="100%" />
+</p>
+
+# Neon Banana / Nano Banana 3 API — Python, Node.js, TypeScript & cURL Client (by BeatAPI)
 
 [![CI](https://github.com/BeatAPI/neon-banana-api/actions/workflows/ci.yml/badge.svg)](https://github.com/BeatAPI/neon-banana-api/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/BeatAPI/neon-banana-api?style=flat-square&color=1258ff)](https://github.com/BeatAPI/neon-banana-api/releases)
@@ -18,11 +22,11 @@ Zero-dependency **Python 3**, **Node.js 20+**, and **cURL** starter kit plus a l
 
 ```mermaid
 flowchart LR
-  A["Python / Node.js / cURL App"] --> B["BeatAPI Neon Banana Starter Client"]
+  A["Python / Node.js / TypeScript / cURL App"] --> B["BeatAPI Neon Banana Starter Client"]
   B -->|"Optional local media"| C["POST /v1/files"]
   C -->|"Public HTTPS URL"| B
   B -->|"Idempotency-Key + model=nano-banana-2.1"| D["POST /v1/images/tasks"]
-  D -->|"task_id"| E["Poll GET /v1/tasks/{id}"]
+  D -->|"task_id"| E["Poll GET /v1/tasks/{id} or Webhook"]
   E -->|"succeeded"| F["PNG / JPEG Image URL + Usage Receipt"]
   E -->|"failed / moderated"| G["100% Automatic Refund"]
 ```
@@ -33,6 +37,8 @@ flowchart LR
 - [`examples/text_to_image.py`](examples/text_to_image.py) — Generate 1K–4K PNG/JPEG images from text.
 - [`examples/image_edit.py`](examples/image_edit.py) — Edit/composite reference images at up to 4K.
 - [`node/quickstart.mjs`](node/quickstart.mjs) & [`node/poll.mjs`](node/poll.mjs) — Zero-dependency Node.js 20+ ESM scripts.
+- [`typescript/client.ts`](typescript/client.ts) — Strictly typed zero-dependency TypeScript client for Next.js, Express, and Workers.
+- [`examples/webhook_handler.mjs`](examples/webhook_handler.mjs) — Production webhook receiver for `callback_url` async delivery.
 - [`curl/examples.sh`](curl/examples.sh) — Direct REST cURL commands with `Idempotency-Key`.
 - [`scripts/estimate-cost.mjs`](scripts/estimate-cost.mjs) — Offline USD cost estimator (no API key needed).
 
@@ -130,6 +136,20 @@ To switch models—including moving to a new release on Day 0 without touching c
 BEATAPI_MODEL=nano-banana-pro python3 examples/text_to_image.py
 ```
 
+## Production Prompt & Workflow Cookbook (Neon Banana Watchlist · Live NB 2.1 & Pro)
+
+Built for **luminous editorial lighting, product compositing, and Day-0 Neon Banana migration** on top of live `nano-banana-2.1` and `nano-banana-pro`:
+
+### Recipe 1: Specular Glass & Neon Editorial Product Shots
+> *"Macro commercial photography of a translucent cobalt-and-amber glass speaker resting on wet black obsidian, crisp cyan rim lighting and subtle refraction caustics, phase-one medium format sharpness."*
+- Tier: `model: "nano-banana-2.1"`, `resolution: "2K"`, `aspect_ratio: "4:5"` (**$0.018/image**).
+
+### Recipe 2: Multi-Subject Scene Remixing (Up to 14 References)
+- Combine character refs, lighting references, and environment plates in `images: [...]` while instructing exact relighting and color grading changes.
+
+### Recipe 3: Zero-Code Day-0 Model Switch
+- Pin `BEATAPI_MODEL` in your environment variables so the moment a confirmed Neon Banana gateway slug goes live, your pipelines switch immediately without code edits.
+
 ## Live Gateway Contract & Practical Notes
 
 - **Gateway Base URL:** `https://api.beatapi.io`
@@ -169,8 +189,8 @@ Yes. Live `nano-banana-2.1` supports text-to-image and multi-image editing with 
 ### 5. Do I get charged if a generation fails or hits content moderation?
 No. BeatAPI automatically refunds 100% of the task charge when a job ends in `failed` or `canceled` status, and every `POST` request includes an `Idempotency-Key` to prevent duplicate billing on network retries.
 
-### 6. Do I need to install third-party SDKs to run the Python or Node.js examples?
-No. Both the Python 3 scripts (`urllib.request`) and Node.js 20+ scripts (native `fetch`) use zero external packages, so you can clone the repo and run them immediately.
+### 6. Do I need to install third-party SDKs to run the Python, Node.js, or TypeScript examples?
+No. The Python 3 scripts (`urllib.request`), Node.js 20+ scripts (native `fetch`), and strict TypeScript client all use zero external runtime packages, so you can clone the repo and integrate immediately.
 
 ## Running Tests
 
