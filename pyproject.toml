@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "beatapi-neon-banana"
+version = "0.1.0"
+description = "Neon Banana (Nano Banana 3 API) Python client via BeatAPI for image generation workflows."
+readme = "PYPI_README.md"
+license = "MIT"
+requires-python = ">=3.10"
+authors = [{ name = "BeatAPI", email = "eric@beatapi.io" }]
+keywords = [
+    "beatapi",
+    "neon-banana",
+    "neon-banana-api",
+    "nano-banana-3",
+    "nano-banana-3-api",
+    "image-generation",
+    "ai-image-api",
+    "python-client",
+    "text-to-image",
+]
+
+[project.urls]
+Homepage = "https://beatapi.io/nano-banana-3-api"
+Pricing = "https://beatapi.io/pricing"
+Documentation = "https://beatapi.io/docs/api-reference/image-api/nano-banana-3"
+"Prompt Gallery" = "https://beatapi.io/nano-banana-3-prompts"
+Repository = "https://github.com/BeatAPI/neon-banana-api"
+Issues = "https://github.com/BeatAPI/neon-banana-api/issues"
+
+[project.scripts]
+beatapi-neon-banana = "beatapi_neon_banana.cli:main"
+
+[tool.setuptools]
+packages = ["beatapi_neon_banana"]
+package-dir = { beatapi_neon_banana = "python" }
